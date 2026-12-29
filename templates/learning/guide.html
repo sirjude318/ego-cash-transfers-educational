@@ -1,0 +1,26 @@
+{% load static %}
+    <section class="ego-practice-guide" aria-labelledby="practice-guide">
+        <h2 id="practice-guide" tabindex="-1">Guided currency practice</h2>
+        <p class="ego-guide-intro">Explore the country directory, try a fictional conversion, and check your understanding. This guide uses made-up rates only; it does not submit transactions.</p>
+        <ol class="ego-guide-steps">
+            <li>
+                <h3>Explore a destination</h3>
+                <p>Find a country or area using its name or country code. Notice the suggested practice currency on its calculator page.</p>
+                <a class="ego-guide-action" href="#currency-regions">Explore the country directory</a>
+            </li>
+            <li>
+                <h3>Try a fictional conversion</h3>
+                <p>Open the Benin example. Try an amount of 100 and a fictional rate of 1.25, then change the amount or rate to see how multiplication affects the result.</p>
+                <a class="ego-guide-action" href="{% url 'educational_help' %}?destination=BJ">Open practice calculator</a>
+            </li>
+            <li>
+                <h3>Check your understanding</h3>
+                <p>If 80 fictional sending units are multiplied by a practice rate of 1.25, what is the converted amount?</p>
+                <details class="ego-guide-answer" id="ego-guide-answer">
+                    <summary>Reveal answer</summary>
+                    <p><strong>100 fictional receiving units.</strong><br>80 &times; 1.25 = 100. The example is arithmetic, not a live exchange quote.</p>
+                </details>
+            </li>
+        </ol>
+    </section>
+

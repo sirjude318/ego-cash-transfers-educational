@@ -1,0 +1,16 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const country = require('../static/js/educational-country-search.js');
+const currency = require('../static/js/currency-select.js');
+const calc = require('../static/js/educational-destination-calculator.js');
+const sample = [{code:'BJ',name:'Benin'},{code:'BE',name:'Belgium'},{code:'CI',name:'Côte d’Ivoire'}];
+test('country lookup ranks exact code',()=>assert.equal(country.findCountries(sample,'bj')[0].name,'Benin'));
+test('country lookup normalizes accents',()=>assert.equal(country.findCountries(sample,'cote')[0].code,'CI'));
+test('country lookup no matches',()=>assert.deepEqual(country.findCountries(sample,'xyz'),[]));
+test('country keyboard navigation',()=>{assert.equal(country.nextFocusIndex('ArrowDown',-1,3),0);assert.equal(country.nextFocusIndex('ArrowUp',0,3),-1);assert.equal(country.nextFocusIndex('End',0,3),2)});
+test('currency lookup by code and name',()=>{const entries=[currency.describe('CAD','CAD — Canadian Dollar'),currency.describe('XOF','XOF — West African CFA Franc')];assert.equal(currency.rank(entries,'Canadian')[0].code,'CAD');assert.equal(currency.rank(entries,'XOF')[0].code,'XOF')});
+test('fictional multiplication',()=>assert.deepEqual(calc.calculate(100,1.25,'CAD','XOF'),{result:125,rate:1.25}));
+test('identical labels use unit rate',()=>assert.equal(calc.calculate(100,9,'CAD','CAD').result,100));
+test('invalid amount and rate',()=>{assert.equal(calc.calculate(-3,1.25,'CAD','XOF'),null);assert.equal(calc.calculate(100,0,'CAD','XOF'),null);assert.equal(calc.calculate(100,Infinity,'CAD','XOF'),null)});
+test('reciprocal swap',()=>assert.deepEqual(calc.reversePair('CAD','XOF',1.25),{from:'XOF',to:'CAD',rate:0.8}));
+test('swap same code rejected',()=>assert.equal(calc.reversePair('CAD','CAD',1.25),null));

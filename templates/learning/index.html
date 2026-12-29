@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="ego-learning">
+<section class="showcase-hero">
+<div>
+<p class="eyebrow">GEOGRAPHY &amp; CURRENCY MATH</p>
+<h1>Explore the world.<br>Learn through numbers.</h1>
+<p>Discover countries and areas, learn the arithmetic behind conversion, and check your knowledge in English or French.</p>
+<div class="hero-actions"><a class="primary-action" href="#currency-regions">Explore countries ↓</a><a class="secondary-action" href="#practice-guide">Start learning</a></div>
+</div>
+<div class="hero-example"><span>Worked example</span><strong>100 × 1.25 = 125</strong><p>Fictional practice units</p><div class="hero-divider"></div><a href="{% url 'educational_help' %}?destination=BJ">Try the Benin example →</a></div>
+</section>
+<div class="summary-strip"><div><strong>{{ country_count }}</strong><span>Countries and areas</span></div><div><strong>{{ educational_regions|length }}</strong><span>Geographic groups</span></div><div><strong>2</strong><span>Guide languages</span></div><div><strong>3</strong><span>Interactive exercises</span></div></div>
+<aside class="ego-learning-notice"><h2>Learning environment</h2><p>All rates and amounts are fictional practice values. This showcase does not provide exchange quotes, accounts, payment services or transactions.</p></aside>
+{% include 'learning/display_options.html' %}
+{% include 'learning/directory.html' %}
+{% include 'learning/language_selector.html' %}
+{% include 'learning/guide.html' %}
+{% include 'learning/quiz.html' %}
+{% include 'learning/french.html' %}
+<section id="help" class="ego-learning-faq" aria-labelledby="faq-heading">
+<h2 id="faq-heading">Frequently asked questions</h2>
+{% include 'learning/faq_search.html' %}
+<details><summary>What is the purpose of this project?</summary><p>To demonstrate Django templates, geographic data organisation, interactive arithmetic, responsive design and automated testing.</p></details>
+<details><summary>Are the conversion rates real?</summary><p>No. This simulation uses invented rates for arithmetic practice. Country currency suggestions are offline examples and may not reflect current currency use.</p></details>
+<details><summary>Does the showcase transfer money?</summary><p>No. There are no accounts, payment connections or transaction submission features.</p></details>
+<details><summary>Can I use the site without JavaScript?</summary><p>The regional directory, destination information, both guides and worked solutions remain accessible. Interactive search, calculation and quiz feedback require JavaScript.</p></details>
+<details><summary>How are reading preferences saved?</summary><p>Text size and line spacing are stored in the current browser tab when available, without a server-side account.</p></details>
+</section>
+</div>
+<script src="{% static 'js/region-dismiss.js' %}" defer></script>
+{% endblock %}

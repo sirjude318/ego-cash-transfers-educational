@@ -1,0 +1,23 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Educational geography and fictional conversion math, built with Django.">
+<title>{% block title %}Ego Cash Transfers · Educational showcase{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'css/showcase.css' %}">
+<link rel="stylesheet" href="{% static 'css/educational-components.css' %}">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="site-header-inner">
+<a class="brand" href="{% url 'educational_help' %}"><span class="brand-mark" aria-hidden="true">⇄</span><span>EGO CASH <small>EDUCATIONAL SHOWCASE</small></span></a>
+<nav aria-label="Main navigation">
+<a href="{% url 'educational_help' %}#currency-regions">Explore</a>
+<a href="{% url 'educational_help' %}#practice-guide">Learn</a>
+<a href="{% url 'educational_help' %}#conversion-practice">Exercises</a>
+<a href="{% url 'educational_help' %}#help">Help</a>
+</nav></div></header>
+<main id="main">{% block content %}{% endblock %}</main>
+<footer class="site-footer"><div>Ego Cash Transfers · Educational showcase</div><p>Fictional arithmetic and geography only.</p></footer>
+</body></html>

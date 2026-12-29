@@ -1,0 +1,15 @@
+{% load static %}
+    <section id="ego-faq-search" class="ego-faq-search" aria-labelledby="ego-faq-search-title" hidden>
+        <h2 id="ego-faq-search-title">Find an answer</h2>
+        <label for="ego-faq-query">Search the English help questions and answers</label>
+        <div class="ego-faq-search-controls">
+            <input type="search" id="ego-faq-query" placeholder="Try purpose or simulation"
+                   autocomplete="off" aria-controls="ego-faq-results"
+                   aria-describedby="ego-faq-search-status">
+            <button type="button" id="ego-faq-clear" aria-label="Clear FAQ search" disabled>Clear</button>
+        </div>
+        <p id="ego-faq-search-status" role="status" aria-atomic="true"></p>
+        <ul id="ego-faq-results" class="ego-faq-results" aria-label="Matching help questions" hidden></ul>
+    </section>
+    <script src="{% static 'js/educational-faq-search.js' %}" defer></script>
+

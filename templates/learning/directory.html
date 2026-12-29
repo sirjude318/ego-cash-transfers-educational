@@ -1,0 +1,69 @@
+{% load static %}
+<section class="ego-learning-faq"
+             aria-labelledby="currency-regions">
+
+        <h2 id="currency-regions">Explore Countries by Region</h2>
+        <p>Expand a region and choose a country or area to open a fictional arithmetic example.</p>
+
+                <div id="ego-country-search" class="ego-country-search" hidden>
+            <label for="ego-country-search-input">Find a country or area</label>
+            <div class="ego-country-search-controls">
+                <input id="ego-country-search-input" type="search"
+                       placeholder="Search by name or code (e.g. Benin or BJ)"
+                       autocomplete="off" spellcheck="false"
+                       aria-controls="ego-country-search-results"
+                       aria-describedby="ego-country-search-status ego-country-search-hint">
+                <button id="ego-country-search-clear" type="button" aria-label="Clear country search" disabled>Clear</button>
+            </div>
+            <p id="ego-country-search-hint" class="ego-country-search-hint">
+                Use the arrow keys to move through matching countries, Enter to open one, or Escape to clear.
+            </p>
+            <p id="ego-country-search-status" role="status" aria-live="polite"
+               aria-atomic="true"></p>
+            <ul id="ego-country-search-results" class="ego-country-search-results"
+                aria-label="Matching countries and areas" hidden></ul>
+        </div>
+
+        <script src="{% static 'js/educational-country-search.js' %}" defer></script>
+
+
+        <div class="ego-region-directory">
+
+            {% for region in educational_regions %}
+            <details class="ego-region-disclosure"
+                     id="region-{{ region.slug }}"
+                     {% if selected_region == region.slug %}open{% endif %}>
+
+                <summary>
+                    <span class="ego-region-name">{{ region.name }}</span>
+                    <span class="ego-region-count">{{ region.countries|length }} locations</span>
+                </summary>
+
+                <div class="ego-country-list">
+                    <ul>
+                        {% for country in region.countries %}
+                        <li>
+                            <a class="ego-country-link"
+                               href="{% url 'educational_help' %}?destination={{ country.code }}">
+                                <span>{{ country.name }}</span>
+                                <span class="ego-country-code">{{ country.code }}</span>
+                            </a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+            </details>
+            {% endfor %}
+
+        </div>
+
+        <p class="ego-directory-note">
+            Geographic grouping uses the project’s existing offline UN M49–based snapshot.
+            North America includes Central America and the Caribbean.
+            Antarctica is outside the six displayed groups.
+            Inclusion in this educational directory does not indicate
+            availability of a financial service.
+        </p>
+
+    </section>

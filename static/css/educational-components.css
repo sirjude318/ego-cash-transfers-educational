@@ -1,0 +1,1417 @@
+
+/* Phase 14C: native, keyboard-accessible geographic directory */
+
+.ego-region-directory {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 16px;
+    margin: 24px 0;
+}
+
+.ego-region-disclosure {
+    padding: 0 !important;
+    border: 1px solid #d5e0db !important;
+    border-radius: 12px;
+    background: #fff;
+    overflow: hidden;
+    min-width: 0;
+    scroll-margin-top: 6rem;
+}
+
+.ego-region-disclosure > summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px 12px;
+    list-style: none;
+    padding: 20px;
+    min-height: 90px;
+    box-sizing: border-box;
+    color: #123c35;
+    cursor: pointer;
+}
+
+.ego-region-disclosure > summary::-webkit-details-marker {
+    display: none;
+}
+
+.ego-region-disclosure > summary::after {
+    content: "+";
+    grid-row: 1 / 3;
+    grid-column: 2;
+    font-size: 1.5rem;
+    color: #086448;
+}
+
+.ego-region-disclosure[open] > summary::after {
+    content: "−";
+}
+
+.ego-region-disclosure[open] > summary {
+    background: #e2f2e9;
+}
+
+.ego-region-name {
+    font-weight: 700;
+    font-size: 1.05rem;
+    overflow-wrap: anywhere;
+}
+
+.ego-region-count {
+    font-size: .85rem;
+    font-weight: 400;
+    grid-column: 1;
+    color: #475b55;
+}
+
+.ego-country-list {
+    max-height: 340px;
+    overflow-y: auto;
+    border-top: 1px solid #d5e0db;
+}
+
+.ego-country-list ul {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.ego-country-list li + li {
+    border-top: 1px solid #e5ece8;
+}
+
+.ego-country-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    min-height: 44px;
+    box-sizing: border-box;
+    color: #123c35;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.ego-country-link:hover {
+    background: #eff6f3;
+    text-decoration: underline;
+}
+
+.ego-country-code {
+    font-size: .8rem;
+    color: #475b55;
+    flex: 0 0 auto;
+}
+
+.ego-region-disclosure summary:focus-visible,
+.ego-country-link:focus-visible {
+    outline: 3px solid #087f5b;
+    outline-offset: -4px;
+}
+
+.ego-directory-note {
+    color: #475b55;
+    font-size: .9rem;
+}
+
+.ego-destination-preview {
+    max-width: 640px;
+    margin: 24px auto;
+}
+
+.ego-destination-preview dt {
+    font-weight: 700;
+    margin-top: 14px;
+}
+
+.ego-destination-preview dd {
+    margin-left: 0;
+    line-height: 1.6;
+}
+
+.ego-destination-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.ego-directory-back {
+    display: inline-block;
+    margin-top: 20px;
+}
+
+@media (max-width: 900px) {
+    .ego-region-directory {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .ego-region-directory {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (forced-colors: active) {
+    .ego-region-disclosure {
+        border-color: CanvasText !important;
+    }
+    .ego-region-disclosure summary:focus-visible,
+    .ego-country-link:focus-visible {
+        outline-color: Highlight;
+    }
+}
+
+
+/* Phase 14D: alphabetic currency results, scoped to existing currency widgets. */
+.currency-dropdown .ego-currency-results {
+    list-style: none;
+    margin: 6px 0 10px;
+    padding: 4px;
+    max-height: 250px;
+    overflow-y: auto;
+    border: 1px solid #a9c7b9;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #123c35;
+}
+.currency-dropdown .ego-currency-results[hidden] {
+    display: none !important;
+}
+.currency-dropdown .ego-currency-results li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 8px;
+    min-height: 44px;
+    box-sizing: border-box;
+    border-radius: 6px;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+.currency-dropdown .ego-currency-results li:hover,
+.currency-dropdown .ego-currency-results li.is-active {
+    color: #123c35;
+    background: #dcefe7;
+    outline: 1px solid #087f5b;
+    outline-offset: -1px;
+}
+.currency-dropdown .ego-currency-code {
+    flex: 0 0 auto;
+    font-weight: 700;
+    color: #086448;
+}
+.currency-dropdown .ego-currency-name {
+    min-width: 0;
+    color: #123c35;
+}
+.currency-dropdown .currency-search:focus-visible {
+    outline: 2px solid #087f5b;
+    outline-offset: 2px;
+}
+@media (forced-colors: active) {
+    .currency-dropdown .ego-currency-results li.is-active {
+        outline: 2px solid Highlight;
+    }
+}
+
+
+/* Phase 14F: destination-linked educational calculator */
+.ego-destination-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    align-items: start;
+    gap: 24px;
+    max-width: 1060px;
+    margin: 24px auto;
+}
+.ego-destination-grid > article { min-width: 0; margin: 0; }
+.ego-destination-info dt { font-weight: 700; margin-top: 14px; }
+.ego-destination-info dd { margin-left: 0; overflow-wrap: anywhere; }
+.ego-destination-calculator label {
+    display: block;
+    margin: 18px 0 8px;
+    font-weight: 600;
+}
+.ego-destination-calculator input[type="number"],
+.ego-destination-calculator select {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid #b9cbc4;
+    border-radius: 8px;
+    background: #fff;
+    color: #123c35;
+    padding: 10px 12px;
+    font: inherit;
+}
+.ego-destination-calculator input:focus-visible,
+.ego-destination-calculator select:focus-visible {
+    outline: 3px solid #087f5b;
+    outline-offset: 2px;
+}
+.ego-destination-calculator input:disabled { opacity: 0.7; }
+.ego-practice-note { font-size: 0.88rem; color: #475b55; }
+.ego-practice-result {
+    margin-top: 22px;
+    border: 1px solid #c7ded2;
+    border-radius: 10px;
+    background: #eff8f3;
+    padding: 18px;
+    overflow-wrap: anywhere;
+}
+.ego-practice-result output {
+    display: block;
+    margin: 8px 0;
+    color: #075b41;
+    font-weight: 700;
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+}
+.ego-practice-result p { margin: 4px 0; }
+@media (max-width: 720px) {
+    .ego-destination-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (forced-colors: active) {
+    .ego-destination-calculator input:focus-visible,
+    .ego-destination-calculator select:focus-visible { outline-color: Highlight; }
+}
+
+
+/* Phase 14G: searchable educational country directory */
+.ego-country-search[hidden],
+.ego-country-search-results[hidden],
+.ego-region-directory[hidden] {
+    display: none !important;
+}
+.ego-country-search {
+    box-sizing: border-box;
+    margin: 22px 0;
+    padding: 18px;
+    border: 1px solid #d5e0db;
+    border-radius: 12px;
+    background: #fff;
+}
+.ego-country-search label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #123c35;
+}
+.ego-country-search-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+}
+.ego-country-search input,
+.ego-country-search button {
+    box-sizing: border-box;
+    min-height: 46px;
+    padding: 10px 14px;
+    border: 1px solid #b9cbc4;
+    border-radius: 8px;
+    font: inherit;
+}
+.ego-country-search input {
+    min-width: 0;
+    width: 100%;
+    background: #f4f8f6;
+    color: #123c35;
+}
+.ego-country-search button {
+    background: #fff;
+    color: #075b41;
+    font-weight: 600;
+    cursor: pointer;
+}
+.ego-country-search button:disabled {
+    cursor: default;
+    opacity: .55;
+}
+#ego-country-search-status {
+    margin: 12px 0 0;
+    font-size: .9rem;
+    color: #475b55;
+}
+.ego-country-search-results {
+    list-style: none;
+    margin: 14px 0 0;
+    padding: 0;
+    max-height: 420px;
+    overflow-y: auto;
+    border: 1px solid #d5e0db;
+    border-radius: 8px;
+}
+.ego-country-search-results li + li {
+    border-top: 1px solid #e5ece8;
+}
+.ego-country-search-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    min-height: 54px;
+    padding: 12px 14px;
+    color: #123c35;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+.ego-country-search-link:hover {
+    background: #eff6f3;
+    text-decoration: underline;
+}
+.ego-country-search-link small {
+    display: block;
+    margin-top: 2px;
+    color: #475b55;
+}
+.ego-country-search-code {
+    flex: 0 0 auto;
+    font-size: .85rem;
+    color: #475b55;
+}
+.ego-country-search :is(input, button):focus-visible {
+    outline: 3px solid #087f5b;
+    outline-offset: 2px;
+}
+.ego-country-search-link:focus-visible {
+    outline: 3px solid #087f5b;
+    outline-offset: -4px;
+}
+@media (max-width: 480px) {
+    .ego-country-search { padding: 12px; }
+    .ego-country-search-controls { gap: 8px; }
+    .ego-country-search input { padding-inline: 10px; }
+}
+@media (forced-colors: active) {
+    .ego-country-search :is(input, button, a):focus-visible {
+        outline-color: Highlight;
+    }
+}
+
+
+/* Phase 14H: responsive educational calculator controls */
+.ego-destination-grid {
+    grid-template-columns: minmax(0, 1.22fr) minmax(0, .78fr);
+}
+.ego-destination-calculator .currency-dropdown,
+.ego-destination-calculator .currency-search {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+}
+.ego-destination-calculator .currency-search {
+    width: 100%;
+    min-height: 44px;
+    font-size: 1rem;
+}
+.ego-practice-swap-row[hidden],
+#ego-practice-reset[hidden] {
+    display: none !important;
+}
+.ego-practice-swap-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+}
+.ego-practice-swap-row > span {
+    height: 1px;
+    background: #d5e0db;
+}
+.ego-practice-swap-row > p {
+    margin: 0;
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #475b55;
+    font-size: .83rem;
+}
+.ego-destination-calculator :is(#ego-practice-swap, #ego-practice-reset) {
+    border: 1px solid #087f5b;
+    border-radius: 8px;
+    color: #075b41;
+    background: #fff;
+    min-height: 46px;
+    padding: 10px 16px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+.ego-destination-calculator #ego-practice-swap:not(:disabled) {
+    color: #fff;
+    background: #087f5b;
+}
+.ego-destination-calculator button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+.ego-destination-calculator :is(button, a):focus-visible {
+    outline: 3px solid #087f5b;
+    outline-offset: 3px;
+}
+.ego-practice-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 20px;
+}
+.ego-practice-actions a {
+    color: #075b41;
+    font-weight: 600;
+    text-underline-offset: 3px;
+}
+.ego-practice-result .ego-practice-rounding {
+    color: #475b55;
+    font-size: .84rem;
+    margin-top: 10px;
+}
+@media (max-width: 720px) {
+    .ego-destination-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+    .ego-destination-grid > article { padding: 18px; }
+}
+@media (max-width: 420px) {
+    .ego-practice-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+    .ego-practice-actions > a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        justify-content: center;
+    }
+}
+@media (forced-colors: active) {
+    .ego-destination-calculator :is(button, a):focus-visible {
+        outline-color: Highlight;
+    }
+}
+
+
+/* Phase 14I: educational page consistency, keyboard focus and mobile spacing */
+.ego-learning {
+    --ego-learning-ink: #123c35;
+    --ego-learning-accent: #087f5b;
+    --ego-learning-border: #d5e0db;
+    min-width: 0;
+}
+.ego-learning :is(.ego-learning-card, .ego-learning-faq, .ego-learning-notice) {
+    box-sizing: border-box;
+    max-width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.ego-learning :is(a, button, input, select, summary):focus-visible {
+    outline: 3px solid var(--ego-learning-accent);
+    outline-offset: 2px;
+    scroll-margin-block: 1rem;
+}
+/* Keep focus outlines visible inside bounded, scrollable result lists. */
+.ego-learning :is(.ego-country-link, .ego-country-search-link, .ego-region-disclosure summary):focus-visible,
+.ego-learning .ego-currency-results li.is-active {
+    outline: 3px solid var(--ego-learning-accent);
+    outline-offset: -4px;
+}
+#currency-regions {
+    scroll-margin-top: 6rem;
+}
+#currency-regions:focus-visible {
+    outline: 3px solid #087f5b;
+    outline-offset: 4px;
+}
+.ego-country-search-hint {
+    margin: 10px 0 0;
+    font-size: .86rem;
+    line-height: 1.5;
+    color: #475b55;
+}
+.ego-country-list,
+.ego-country-search-results {
+    max-height: 360px;
+    max-height: min(360px, 48vh);
+    overscroll-behavior-y: contain;
+}
+.ego-country-search-link > span:first-child,
+.ego-country-link > span:first-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.ego-learning :is(.ego-country-search-controls, .ego-region-directory, .ego-destination-grid) {
+    min-width: 0;
+}
+.ego-learning :is(.ego-country-search input, .ego-destination-calculator .currency-search,
+                  .ego-destination-calculator select, .ego-destination-calculator input[type="number"]) {
+    min-width: 0;
+    max-width: 100%;
+    font-size: 1rem;
+}
+.ego-learning :is(.ego-country-search button, #ego-practice-swap, #ego-practice-reset,
+                  .ego-directory-back, .ego-practice-actions a) {
+    box-sizing: border-box;
+    border-radius: 8px;
+    min-height: 46px;
+    font-family: inherit;
+}
+.ego-learning :is(.ego-directory-back, .ego-practice-actions a) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 14px;
+    border: 1px solid #087f5b;
+    background: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    color: #075b41;
+    max-width: 100%;
+    text-align: center;
+    white-space: normal;
+}
+.ego-learning :is(.ego-directory-back, .ego-practice-actions a):hover {
+    background: #eff6f3;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.ego-learning :is(.ego-country-search button, #ego-practice-reset):not(:disabled):hover {
+    background: #eff6f3;
+}
+.ego-learning #ego-practice-swap:not(:disabled):hover {
+    background: #075b41;
+}
+@media (max-width: 600px) {
+    .ego-region-directory { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .ego-region-disclosure > summary { min-height: 72px; padding: 16px; }
+    .ego-learning .ego-destination-grid > article { padding: 16px; }
+    .ego-country-search { margin-block: 16px; }
+    .ego-country-search-link { gap: 10px; padding: 12px; }
+}
+@media (max-width: 360px) {
+    .ego-country-search-controls { grid-template-columns: minmax(0, 1fr); }
+    .ego-country-search-controls > button { width: 100%; }
+    .ego-learning .ego-directory-back { width: 100%; }
+    .ego-practice-swap-row { grid-template-columns: minmax(0, 1fr); }
+    .ego-practice-swap-row > span { display: none; }
+}
+@media (forced-colors: active) {
+    .ego-learning :is(a, button, input, select, summary):focus-visible,
+    #currency-regions:focus-visible,
+    .ego-learning .ego-currency-results li.is-active {
+        outline-color: Highlight;
+    }
+    .ego-learning :is(.ego-directory-back, .ego-practice-actions a) {
+        border-color: ButtonText;
+    }
+}
+
+/* Phase 16B: guided educational currency practice */
+.ego-learning .ego-practice-guide {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    background: #e8f3ee;
+    border: 1px solid #d5e0db;
+    border-radius: 16px;
+    margin: 24px 0;
+    padding: clamp(18px, 3vw, 30px);
+    color: #123c35;
+    overflow-wrap: anywhere;
+}
+.ego-practice-guide h2 {
+    margin: 0 0 10px;
+    text-align: left;
+    line-height: 1.25;
+}
+.ego-practice-guide .ego-guide-intro {
+    max-width: 70ch;
+    margin: 0 0 18px;
+    line-height: 1.6;
+    color: #3f5550;
+}
+#practice-guide {
+    scroll-margin-top: 6rem;
+}
+#practice-guide:focus-visible {
+    outline: 3px solid #087f5b;
+    outline-offset: 4px;
+}
+.ego-practice-guide .ego-guide-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    counter-reset: ego-guide;
+    list-style: none;
+    align-items: stretch;
+}
+.ego-practice-guide .ego-guide-steps > li {
+    box-sizing: border-box;
+    min-width: 0;
+    margin: 0;
+    padding: 18px;
+    border: 1px solid #d5e0db;
+    border-radius: 12px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    counter-increment: ego-guide;
+}
+.ego-practice-guide .ego-guide-steps > li::before {
+    content: counter(ego-guide);
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #e2f2e9;
+    color: #075b41;
+    font-weight: 700;
+}
+.ego-practice-guide h3 {
+    font-size: 1.05rem;
+    line-height: 1.35;
+    margin: 0;
+}
+.ego-practice-guide li > p {
+    margin: 0;
+    line-height: 1.65;
+    color: #3f5550;
+}
+.ego-practice-guide .ego-guide-action,
+.ego-home-education-actions .ego-guided-start-link {
+    box-sizing: border-box;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 46px;
+    max-width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #087f5b;
+    border-radius: 8px;
+    background: #087f5b;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    white-space: normal;
+}
+.ego-practice-guide .ego-guide-action {
+    margin-top: auto;
+}
+.ego-practice-guide .ego-guide-answer {
+    margin: auto 0 0;
+    border: 1px solid #b6d8c7;
+    border-radius: 8px;
+    background: #f3faf6;
+    padding: 0;
+}
+.ego-practice-guide .ego-guide-answer summary {
+    box-sizing: border-box;
+    min-height: 46px;
+    padding: 12px;
+    color: #075b41;
+    font-weight: 600;
+    cursor: pointer;
+}
+.ego-practice-guide .ego-guide-answer p {
+    padding: 0 12px 12px;
+    margin: 0;
+    line-height: 1.6;
+}
+.ego-home-education-section .ego-home-education-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.ego-practice-guide .ego-guide-action:hover,
+.ego-home-education-actions .ego-guided-start-link:hover {
+    background: #075b41;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.ego-home-education-actions .ego-guided-start-link:focus-visible {
+    outline: 3px solid #087f5b;
+    outline-offset: 3px;
+}
+.ego-learning .ego-practice-guide-return {
+    margin: 16px 0 0;
+    line-height: 1.6;
+}
+@media (max-width: 850px) {
+    .ego-practice-guide .ego-guide-steps {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+@media (max-width: 600px) {
+    .ego-home-education-actions .ego-guided-start-link {
+        width: 100%;
+    }
+}
+@media (forced-colors: active) {
+    #practice-guide:focus-visible,
+    .ego-home-education-actions .ego-guided-start-link:focus-visible {
+        outline-color: Highlight;
+    }
+    .ego-practice-guide .ego-guide-action,
+    .ego-home-education-actions .ego-guided-start-link {
+        border-color: ButtonText;
+    }
+}
+
+/* Phase 16C: local educational conversion-math exercises */
+.ego-learning .ego-math-practice {
+    box-sizing: border-box;
+    min-width: 0;
+    padding: clamp(18px, 3vw, 30px);
+    margin: 24px 0;
+    border: 1px solid #d5e0db;
+    border-radius: 16px;
+    background: #fff;
+    color: #123c35;
+    overflow-wrap: anywhere;
+}
+.ego-math-practice h2 {
+    margin: 0 0 10px;
+    line-height: 1.25;
+}
+#conversion-practice {
+    scroll-margin-top: 6rem;
+}
+#conversion-practice:focus-visible {
+    outline: 3px solid #087f5b;
+    outline-offset: 4px;
+}
+.ego-math-practice .ego-math-intro {
+    max-width: 70ch;
+    margin: 0 0 20px;
+    color: #3f5550;
+    line-height: 1.6;
+}
+.ego-math-practice .ego-math-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+}
+.ego-math-practice .ego-math-question {
+    box-sizing: border-box;
+    min-width: 0;
+    margin: 0;
+    padding: 16px;
+    border: 1px solid #cbdcd4;
+    border-radius: 10px;
+}
+.ego-math-practice .ego-math-question legend {
+    max-width: 100%;
+    padding: 0 8px;
+    color: #123c35;
+    font-weight: 700;
+    font-size: 1rem;
+    white-space: normal;
+}
+.ego-math-practice .ego-math-prompt {
+    margin: 0 0 16px;
+    color: #3f5550;
+    line-height: 1.6;
+}
+.ego-math-practice .ego-math-options {
+    display: grid;
+    gap: 9px;
+}
+.ego-math-practice .ego-math-options label {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    margin: 0;
+    padding: 10px 12px;
+    background: #f4f9f6;
+    border: 1px solid #d5e0db;
+    border-radius: 8px;
+    color: #123c35;
+    cursor: pointer;
+}
+.ego-math-practice .ego-math-options label:has(input:checked) {
+    background: #e1f2e8;
+    border-color: #087f5b;
+}
+.ego-math-practice .ego-math-options input[type="radio"] {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: #087f5b;
+}
+.ego-math-practice button {
+    min-height: 44px;
+    padding: 10px 14px;
+    font: inherit;
+    font-weight: 600;
+    color: #fff;
+    border: 1px solid #087f5b;
+    border-radius: 8px;
+    background: #087f5b;
+    cursor: pointer;
+}
+.ego-math-practice button:hover {
+    background: #075b41;
+}
+.ego-math-practice .ego-math-feedback,
+.ego-math-practice .ego-math-reset-status {
+    margin: 0;
+    color: #123c35;
+    line-height: 1.5;
+}
+.ego-math-practice .ego-math-feedback:empty,
+.ego-math-practice .ego-math-reset-status:empty {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+.ego-math-practice .ego-math-feedback[data-result="correct"],
+.ego-math-practice .ego-math-feedback[data-result="retry"] {
+    padding: 10px;
+    border: 1px solid #c5dbcf;
+    border-radius: 7px;
+    background: #edf7f1;
+}
+.ego-math-practice .ego-math-feedback[data-result="retry"] {
+    background: #fff8eb;
+    border-color: #e9d5ab;
+    color: #5f451c;
+}
+.ego-math-practice .ego-math-solution {
+    border: 1px solid #cbdcd4;
+    border-radius: 8px;
+    padding: 12px;
+}
+.ego-math-practice summary {
+    color: #075b41;
+    font-weight: 600;
+    cursor: pointer;
+    min-height: 24px;
+}
+.ego-math-practice .ego-math-solution p {
+    margin: 12px 0 0;
+}
+.ego-math-practice .ego-math-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+.ego-math-practice .ego-math-actions p {
+    margin: 0;
+    font-weight: 600;
+}
+.ego-math-practice .ego-math-actions button {
+    background: #fff;
+    color: #075b41;
+}
+.ego-math-practice .ego-math-actions button:hover {
+    background: #eff8f3;
+}
+.ego-math-practice [hidden] {
+    display: none !important;
+}
+@media (max-width: 850px) {
+    .ego-math-practice .ego-math-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+@media (forced-colors: active) {
+    #conversion-practice:focus-visible {
+        outline-color: Highlight;
+    }
+    .ego-math-practice button,
+    .ego-math-practice .ego-math-options label {
+        border-color: ButtonText;
+    }
+}
+
+/* Phase 17A: Canadian French educational learning guide */
+.ego-learning .ego-educational-language-link {
+    margin: 16px 0;
+}
+.ego-learning .ego-educational-language-link a,
+.ego-learning .ego-french-actions a {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    max-width: 100%;
+    padding: 10px 16px;
+    background: #fff;
+    color: #075b41;
+    border: 1px solid #087f5b;
+    border-radius: 8px;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: normal;
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+.ego-learning .ego-educational-language-link a:hover,
+.ego-learning .ego-french-actions a:hover {
+    background: #eff8f3;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.ego-learning .ego-french-guide {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    margin: 24px 0;
+    padding: clamp(18px, 3vw, 30px);
+    border: 1px solid #d5e0db;
+    border-radius: 16px;
+    background: #fff;
+    color: #123c35;
+    overflow-wrap: anywhere;
+}
+#guide-francais {
+    scroll-margin-top: 6rem;
+}
+#guide-francais:focus-visible {
+    outline: 3px solid #087f5b;
+    outline-offset: 4px;
+}
+.ego-french-guide h2 {
+    margin: 0 0 12px;
+    line-height: 1.3;
+}
+.ego-french-guide h3 {
+    margin: 22px 0 10px;
+    line-height: 1.35;
+}
+.ego-french-guide h4 {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.4;
+}
+.ego-french-guide p {
+    margin: 0 0 12px;
+    color: #3f5550;
+    line-height: 1.65;
+}
+.ego-french-guide .ego-french-notice {
+    padding: 14px;
+    border-left: 4px solid #087f5b;
+    border-radius: 8px;
+    background: #e8f3ee;
+}
+.ego-french-guide .ego-french-formula {
+    padding: 12px;
+    border: 1px solid #d5e0db;
+    border-radius: 8px;
+    background: #f4f9f6;
+    font-weight: 600;
+    color: #123c35;
+}
+.ego-french-guide .ego-french-examples {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+}
+.ego-french-guide .ego-french-example {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid #d5e0db;
+    border-radius: 10px;
+    background: #fff;
+}
+.ego-french-guide .ego-french-example > p {
+    margin: 0;
+}
+.ego-french-guide .ego-french-example details {
+    margin: auto 0 0;
+    padding: 0;
+    border: 1px solid #b6d8c7;
+    border-radius: 8px;
+    background: #f3faf6;
+}
+.ego-french-guide .ego-french-example summary {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 11px;
+    color: #075b41;
+    font-weight: 600;
+    cursor: pointer;
+}
+.ego-french-guide .ego-french-example details p {
+    padding: 0 11px 11px;
+    margin: 0;
+}
+.ego-french-guide .ego-french-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+@media (max-width: 850px) {
+    .ego-french-guide .ego-french-examples {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+@media (max-width: 600px) {
+    .ego-learning .ego-french-actions a,
+    .ego-learning .ego-educational-language-link a {
+        width: 100%;
+    }
+}
+@media (forced-colors: active) {
+    #guide-francais:focus-visible {
+        outline-color: Highlight;
+    }
+    .ego-learning .ego-french-actions a,
+    .ego-learning .ego-educational-language-link a {
+        border-color: ButtonText;
+    }
+}
+
+/* Phase 17B: local educational guide language selection */
+.ego-learning .ego-guide-language-selector {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    margin: 20px 0;
+    padding: 16px;
+    border: 1px solid #d5e0db;
+    border-radius: 12px;
+    background: #fff;
+    color: #123c35;
+    overflow-wrap: anywhere;
+}
+.ego-guide-language-selector .ego-guide-language-label {
+    margin: 0 0 10px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+.ego-learning .ego-guide-language-selector .ego-guide-language-options {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    max-width: 100%;
+    margin: 0 0 10px;
+}
+.ego-learning .ego-guide-language-selector .ego-guide-language-options a {
+    min-height: 44px;
+    min-width: 110px;
+    max-width: 100%;
+}
+.ego-learning .ego-guide-language-selector a[aria-current="true"] {
+    border-color: #087f5b;
+    background: #087f5b;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+.ego-learning .ego-guide-language-selector a[aria-current="true"]:hover {
+    background: #075b41;
+}
+.ego-learning .ego-guide-language-selector a:focus-visible {
+    outline: 3px solid #087f5b;
+    outline-offset: 3px;
+}
+.ego-guide-language-selector .ego-guide-language-note {
+    max-width: 65ch;
+    margin: 4px 0 0;
+    font-size: .92rem;
+    line-height: 1.5;
+    color: #475b55;
+}
+.ego-learning .ego-practice-guide[hidden],
+.ego-learning .ego-math-practice[hidden],
+.ego-learning .ego-french-guide[hidden],
+.ego-guide-language-selector [hidden] {
+    display: none !important;
+}
+@media (max-width: 400px) {
+    .ego-learning .ego-guide-language-selector .ego-guide-language-options {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+    }
+    .ego-learning .ego-guide-language-selector .ego-guide-language-options a {
+        min-width: 0;
+        width: 100%;
+    }
+}
+@media (forced-colors: active) {
+    .ego-learning .ego-guide-language-selector a[aria-current="true"] {
+        border: 2px solid Highlight;
+    }
+    .ego-learning .ego-guide-language-selector a:focus-visible {
+        outline-color: Highlight;
+    }
+}
+
+/* Phase 17C: scoped educational display preferences */
+.ego-learning .ego-learning-display {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    margin: 16px 0;
+    padding: 0;
+    background: #fff;
+    border: 1px solid #d5e0db;
+    border-radius: 12px;
+    color: #123c35;
+}
+.ego-learning .ego-learning-display[hidden] {
+    display: none !important;
+}
+.ego-learning .ego-learning-display > summary {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 13px 16px;
+    line-height: 1.4;
+    color: #075b41;
+    font-weight: 600;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+.ego-learning .ego-learning-display .ego-display-body {
+    padding: 0 16px 16px;
+}
+.ego-learning .ego-display-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+    align-items: end;
+    gap: 12px;
+    margin: 8px 0 12px;
+}
+.ego-learning .ego-display-fields > div { min-width: 0; }
+.ego-learning .ego-display-fields label {
+    display: block;
+    margin: 0 0 6px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+.ego-learning .ego-display-fields select {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 44px;
+    font: inherit;
+    line-height: 1.4;
+    border: 1px solid #b6d8c7;
+    border-radius: 8px;
+    color: #123c35;
+    background: #fff;
+    padding: 9px 12px;
+}
+.ego-learning .ego-display-fields button {
+    box-sizing: border-box;
+    min-height: 44px;
+    max-width: 100%;
+    padding: 9px 14px;
+    border: 1px solid #087f5b;
+    border-radius: 8px;
+    background: #fff;
+    color: #075b41;
+    font: inherit;
+    font-weight: 600;
+    white-space: normal;
+    cursor: pointer;
+}
+.ego-learning .ego-display-fields button:hover { background: #eff8f3; }
+.ego-learning .ego-display-scope {
+    margin: 4px 0;
+    font-size: .9rem;
+    line-height: 1.5;
+    color: #475b55;
+}
+.ego-learning .ego-display-status {
+    margin: 8px 0 0;
+    color: #075b41;
+    line-height: 1.5;
+}
+.ego-learning .ego-display-status:empty { margin: 0; }
+
+/* Do not change global navigation, transaction pages or root font sizing. */
+.ego-learning[data-ego-display-text="large"] {
+    font-size: 1.125rem;
+}
+.ego-learning[data-ego-display-text="large"] :is(p, li, a, label, legend, input, select,
+    button, summary, dt, dd, .ego-region-name, .ego-region-count, .ego-country-code,
+    .ego-country-search-hint, .ego-practice-note, .ego-practice-rounding) {
+    font-size: 1.125rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+.ego-learning[data-ego-display-text="large"] :is(select,
+    input:not([type="radio"]):not([type="checkbox"]):not([type="hidden"]), button) {
+    min-height: 46px;
+    height: auto;
+    max-width: 100%;
+}
+.ego-learning[data-ego-display-text="large"] h1 {
+    font-size: clamp(1.9rem, 3.8vw, 2.75rem);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+.ego-learning[data-ego-display-text="large"] h2 {
+    font-size: 1.6rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+.ego-learning[data-ego-display-text="large"] h3 {
+    font-size: 1.3rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+.ego-learning[data-ego-display-text="large"] h4 {
+    font-size: 1.125rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+.ego-learning[data-ego-display-text="large"] output {
+    font-size: 1.6rem;
+    overflow-wrap: anywhere;
+}
+.ego-learning[data-ego-display-spacing="relaxed"] :is(p, li, a, label, legend, dt, dd, summary) {
+    line-height: 1.85;
+}
+.ego-learning[data-ego-display-spacing="relaxed"] :is(.ego-guide-steps, .ego-math-grid, .ego-french-examples) {
+    gap: 20px;
+}
+.ego-learning[data-ego-display-text="large"] :is(.ego-guide-steps, .ego-math-grid, .ego-french-examples, .ego-region-directory) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 850px) {
+    .ego-learning .ego-display-fields { grid-template-columns: minmax(0, 1fr); }
+    .ego-learning[data-ego-display-text="large"] :is(.ego-guide-steps, .ego-math-grid, .ego-french-examples, .ego-region-directory, .ego-destination-grid) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+@media (forced-colors: active) {
+    .ego-learning .ego-display-fields :is(select, button) { border-color: ButtonText; }
+}
+
+/* Phase 17D: scoped educational FAQ search */
+.ego-learning .ego-faq-search {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    background: #fff;
+    border: 1px solid #d5e0db;
+    border-radius: 12px;
+    padding: clamp(16px, 3vw, 24px);
+    margin: 16px 0 24px;
+    color: #123c35;
+    overflow-wrap: anywhere;
+}
+.ego-learning .ego-faq-search[hidden],
+.ego-learning .ego-faq-search [hidden] {
+    display: none !important;
+}
+.ego-faq-search h2 {
+    margin: 0 0 12px;
+    line-height: 1.3;
+}
+.ego-faq-search label {
+    display: block;
+    font-weight: 600;
+    margin: 0 0 8px;
+    line-height: 1.5;
+}
+.ego-faq-search .ego-faq-search-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: center;
+}
+.ego-faq-search input[type="search"] {
+    box-sizing: border-box;
+    min-width: 0;
+    width: 100%;
+    min-height: 46px;
+    border: 1px solid #b6d8c7;
+    border-radius: 8px;
+    color: #123c35;
+    font: inherit;
+    padding: 10px 13px;
+    background: #f5faf7;
+}
+.ego-faq-search .ego-faq-search-controls button,
+.ego-faq-search .ego-faq-results button {
+    box-sizing: border-box;
+    min-height: 46px;
+    max-width: 100%;
+    border: 1px solid #b6d8c7;
+    border-radius: 8px;
+    background: #fff;
+    color: #075b41;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 10px 14px;
+    line-height: 1.5;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+.ego-faq-search button:not(:disabled):hover {
+    background: #e8f3ee;
+    border-color: #087f5b;
+}
+.ego-faq-search button:disabled {
+    cursor: default;
+    color: #60726b;
+    background: #f4f6f5;
+}
+.ego-faq-search #ego-faq-search-status {
+    margin: 12px 0 0;
+    line-height: 1.5;
+    color: #475b55;
+}
+.ego-faq-search #ego-faq-search-status:empty { margin: 0; }
+.ego-faq-search .ego-faq-results {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+}
+.ego-faq-search .ego-faq-results > li {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+}
+.ego-faq-search .ego-faq-results button {
+    display: block;
+    width: 100%;
+    text-align: left;
+}
+.ego-learning .ego-faq-search :is(input, button):focus-visible {
+    outline: 3px solid #087f5b;
+    outline-offset: 2px;
+}
+.ego-learning .ego-learning-faq summary {
+    scroll-margin-top: 6rem;
+}
+@media (max-width: 400px) {
+    .ego-faq-search .ego-faq-search-controls { grid-template-columns: minmax(0, 1fr); }
+}
+@media (forced-colors: active) {
+    .ego-learning .ego-faq-search :is(input, button):focus-visible { outline-color: Highlight; }
+    .ego-faq-search :is(input, button) { border-color: ButtonText; }
+}
+

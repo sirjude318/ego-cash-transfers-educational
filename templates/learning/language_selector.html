@@ -1,0 +1,19 @@
+{% load static %}
+    <nav id="ego-guide-language-selector" class="ego-guide-language-selector"
+         aria-labelledby="ego-guide-language-label">
+        <p id="ego-guide-language-label" class="ego-guide-language-label">
+            Guide language <span lang="fr-CA">/ Langue du guide</span>
+        </p>
+        <div class="ego-educational-language-link ego-guide-language-options">
+            <a href="#practice-guide" data-guide-language="en" lang="en">English</a>
+            <a href="#guide-francais" data-guide-language="fr" lang="fr-CA">Français</a>
+        </div>
+        <p class="ego-guide-language-note" lang="en" data-guide-note="en">
+            Switch the learning guide only. The country directory and calculator remain in English.
+        </p>
+        <p class="ego-guide-language-note" lang="fr-CA" data-guide-note="fr">
+            Choisissez la langue du guide. Le répertoire des pays et le calculateur restent en anglais.
+        </p>
+    </nav>
+    <script src="{% static 'js/educational-guide-language.js' %}" defer></script>
+

@@ -1,0 +1,28 @@
+{% load static %}
+{% load static %}
+<details id="ego-learning-display" class="ego-learning-display" hidden>
+    <summary>Display options <span lang="fr-CA">/ Options d’affichage</span></summary>
+    <div class="ego-display-body">
+        <div class="ego-display-fields">
+            <div>
+                <label for="ego-display-text">Text size <span lang="fr-CA">/ Taille du texte</span></label>
+                <select id="ego-display-text">
+                    <option value="standard">Standard</option>
+                    <option value="large">Larger / Plus grand</option>
+                </select>
+            </div>
+            <div>
+                <label for="ego-display-spacing">Line spacing <span lang="fr-CA">/ Interligne</span></label>
+                <select id="ego-display-spacing">
+                    <option value="standard">Standard</option>
+                    <option value="relaxed">Roomier / Plus espacé</option>
+                </select>
+            </div>
+            <button type="button" id="ego-display-reset">Reset <span lang="fr-CA">/ Réinitialiser</span></button>
+        </div>
+        <p class="ego-display-scope">Applies to educational pages in this browser tab only.</p>
+        <p class="ego-display-scope" lang="fr-CA">S’applique uniquement aux pages pédagogiques dans cet onglet.</p>
+        <p id="ego-display-status" class="ego-display-status" role="status" aria-atomic="true"></p>
+    </div>
+</details>
+<script src="{% static 'js/educational-display-options.js' %}" defer></script>

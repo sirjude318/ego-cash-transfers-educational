@@ -1,0 +1,64 @@
+{% load static %}
+    <section class="ego-math-practice" aria-labelledby="conversion-practice" id="ego-math-practice">
+        <h2 id="conversion-practice" tabindex="-1">Conversion math practice</h2>
+        <p class="ego-math-intro">Try three exercises using fictional units and invented rates. Your answers stay on this page; no real exchange rate or money is involved.</p>
+
+        <div class="ego-math-grid">
+            <fieldset class="ego-math-question" data-ego-question
+                      data-answer="90" data-explanation="60 × 1.5 = 90.">
+                <legend>Multiplying by a rate</legend>
+                <p class="ego-math-prompt">Convert 60 practice units using the fictional rate 1.5.</p>
+                <div class="ego-math-options" data-ego-options hidden>
+                    <label><input type="radio" name="ego-math-multiply" value="40"> 40 units</label>
+                    <label><input type="radio" name="ego-math-multiply" value="61.5"> 61.5 units</label>
+                    <label><input type="radio" name="ego-math-multiply" value="90"> 90 units</label>
+                    <button type="button" data-ego-check>Check answer</button>
+                    <p class="ego-math-feedback" data-ego-feedback role="status" aria-atomic="true"></p>
+                </div>
+                <details class="ego-math-solution" data-ego-fallback>
+                    <summary>Show worked solution</summary>
+                    <p><strong>90 units.</strong> Multiply 60 by 1.5.</p>
+                </details>
+            </fieldset>
+            <fieldset class="ego-math-question" data-ego-question
+                      data-answer="60" data-explanation="120 × 0.5 = 60.">
+                <legend>Using a rate below one</legend>
+                <p class="ego-math-prompt">Convert 120 practice units using the fictional rate 0.5.</p>
+                <div class="ego-math-options" data-ego-options hidden>
+                    <label><input type="radio" name="ego-math-fraction" value="60"> 60 units</label>
+                    <label><input type="radio" name="ego-math-fraction" value="120"> 120 units</label>
+                    <label><input type="radio" name="ego-math-fraction" value="240"> 240 units</label>
+                    <button type="button" data-ego-check>Check answer</button>
+                    <p class="ego-math-feedback" data-ego-feedback role="status" aria-atomic="true"></p>
+                </div>
+                <details class="ego-math-solution" data-ego-fallback>
+                    <summary>Show worked solution</summary>
+                    <p><strong>60 units.</strong> A rate of 0.5 means multiplying by one half.</p>
+                </details>
+            </fieldset>
+            <fieldset class="ego-math-question" data-ego-question
+                      data-answer="60" data-explanation="75 ÷ 1.25 = 60.">
+                <legend>Finding the original amount</legend>
+                <p class="ego-math-prompt">A fictional conversion gives 75 units at a rate of 1.25. What was the original number?</p>
+                <div class="ego-math-options" data-ego-options hidden>
+                    <label><input type="radio" name="ego-math-reverse" value="75"> 75 units</label>
+                    <label><input type="radio" name="ego-math-reverse" value="60"> 60 units</label>
+                    <label><input type="radio" name="ego-math-reverse" value="93.75"> 93.75 units</label>
+                    <button type="button" data-ego-check>Check answer</button>
+                    <p class="ego-math-feedback" data-ego-feedback role="status" aria-atomic="true"></p>
+                </div>
+                <details class="ego-math-solution" data-ego-fallback>
+                    <summary>Show worked solution</summary>
+                    <p><strong>60 units.</strong> Divide the result, 75, by 1.25.</p>
+                </details>
+            </fieldset>
+        </div>
+
+        <div class="ego-math-actions" data-ego-actions hidden>
+            <p data-ego-progress>0 of 3 exercises solved</p>
+            <button type="button" data-ego-reset>Reset exercises</button>
+        </div>
+        <p class="ego-math-reset-status" data-ego-reset-status role="status" aria-atomic="true"></p>
+    </section>
+    <script src="{% static 'js/educational-conversion-practice.js' %}" defer></script>
+

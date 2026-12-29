@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Practice Calculator | Ego Cash Transfers{% endblock %}
+
+{% block content %}
+<section class="ego-learning" aria-labelledby="destination-title">
+    <header class="ego-learning-header">
+        <p class="ego-learning-label">Educational Prototype</p>
+        <h1 id="destination-title">Practice Calculator &mdash; {{ destination.name }}</h1>
+        <p>Explore multiplication and reciprocal rates using fictional values.</p>
+    </header>
+
+    <aside class="ego-learning-notice" aria-labelledby="preview-scope">
+        <h2 id="preview-scope">Fictional arithmetic</h2>
+        <p>No real money is transferred. This is an arithmetic exercise, not a financial service.
+           The rates below are practice values, not live exchange rates.</p>
+    </aside>
+
+    {% include "learning/display_options.html" %}
+    <div class="ego-destination-grid">
+        <article class="ego-learning-card ego-destination-calculator" id="ego-practice-calculator">
+            <h2>Calculate an Example</h2>
+            {% if not suggested_currency %}
+                <p>There is no matching suggested currency in this project's directory.
+                   Select a practice receiving currency below.</p>
+            {% endif %}
+            <label for="ego-practice-amount">Starting practice amount</label>
+            <input id="ego-practice-amount" type="number" min="0.01" max="100000" step="0.01" value="100.00" inputmode="decimal">
+
+            <label for="{{ calculator.from_currency.id_for_label }}">Starting currency label</label>
+            {{ calculator.from_currency }}
+
+            <div class="ego-practice-swap-row" id="ego-practice-swap-controls" hidden>
+                <span aria-hidden="true"></span>
+                <button type="button" id="ego-practice-swap"
+                        aria-describedby="ego-practice-swap-note">⇅ Swap currencies</button>
+                <span aria-hidden="true"></span>
+                <p id="ego-practice-swap-note">Reverses the fictional rate; the example amount stays the same.</p>
+            </div>
+
+            <label for="{{ calculator.to_currency.id_for_label }}">Result currency label</label>
+            {{ calculator.to_currency }}
+
+            <label for="ego-practice-rate">Fictional rate (result units per starting unit)</label>
+            <input id="ego-practice-rate" type="number" min="0.000001" max="1000000" step="any" value="1.25" inputmode="decimal"
+                   aria-describedby="ego-practice-rate-note">
+            <p id="ego-practice-rate-note" class="ego-practice-note">Enter a made-up rate to explore the calculation. This is not a quote.</p>
+
+            <div class="ego-practice-result" role="status" aria-live="polite" aria-atomic="true">
+                <span>Example converted amount</span>
+                <output id="ego-practice-result">Choose currencies to calculate.</output>
+                <p id="ego-practice-equation"></p>
+                <p class="ego-practice-rounding">Example result rounded to two decimals.</p>
+            </div>
+            <div class="ego-practice-actions">
+                <button type="button" id="ego-practice-reset" hidden>Reset calculator</button>
+                <a href="{% url 'educational_help' %}#currency-regions">Browse all countries</a>
+            </div>
+            <noscript><p>Enable JavaScript to use the interactive practice calculator.</p></noscript>
+        </article>
+
+        <article class="ego-learning-card ego-destination-info">
+            <h2>Selected destination</h2>
+            <dl>
+                <dt>Country or area</dt>
+                <dd class="ego-destination-name">{{ destination.name }}</dd>
+                <dt>Region</dt>
+                <dd>{{ destination.region_name }}</dd>
+                <dt>Country code</dt>
+                <dd>{{ destination.code }}</dd>
+                <dt>Offline practice currency label</dt>
+                <dd>{% if suggested_currency %}{{ suggested_currency }}{% else %}Choose a currency{% endif %}</dd>
+            </dl>
+            <a class="ego-directory-back"
+               href="{% url 'educational_help' %}?region={{ destination.region_slug }}#region-{{ destination.region_slug }}">
+                Choose another destination
+            </a>
+        </article>
+    </div>
+</section>
+<script src="{% static 'js/currency-select.js' %}" defer></script>
+<script src="{% static 'js/educational-destination-calculator.js' %}" defer></script>
+{% endblock %}
